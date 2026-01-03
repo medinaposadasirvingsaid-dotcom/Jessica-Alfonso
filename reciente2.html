@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación — Mis XV</title>
+
+    <style>
+        :root {
+            --guinda: #fa5393;
+            --guinda-oscuro: #edaac5;
+            --texto: #ea4ebc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: #fff;
+            color: var(--texto);
+            line-height: 1.5;
+        }
+
+        /* --- HERO --- */
+        header {
+            position: relative;
+            min-height: 90vh;
+            background: url("https://imgs.search.brave.com/rjuzV4zun8Cqv16eIOYR1tgq7QnxCzp7w7C2p0NeXag/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzlmL2M2/L2E1LzlmYzZhNThj/MjRkNDExOGYzNzhm/ZDk3ZDNlMzk2ZTAw/LmpwZw") center/cover no-repeat;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            padding: 1.5rem;
+            animation: fadeDown .9s ease-out both;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: .5rem;
+            letter-spacing: .5px;
+        }
+
+        .hero p {
+            opacity: .95
+        }
+
+        /* --- COUNTDOWN --- */
+        .countdown {
+            display: flex;
+            gap: .8rem;
+            justify-content: center;
+            margin-top: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, .25);
+            padding: 1rem 1.2rem;
+            min-width: 90px;
+            border-radius: 1.25rem;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 960px;
+            margin: auto;
+            padding: 2rem 1.25rem;
+        }
+
+        section {
+            margin-bottom: 2.5rem
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 2px solid var(--guinda);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .06);
+            animation: fadeUp .8s ease-out both;
+        }
+
+        h2 {
+            color: var(--guinda);
+            margin: 0 0 .75rem
+        }
+
+        /* --- HERO BIG PHOTO SECTION --- */
+        .big-photo {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(0, 0, 0, .15);
+            animation: fadeUp .9s .1s both;
+        }
+
+        .big-photo img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- GALLERY --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 1.25rem;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+            transition: transform .35s, box-shadow .35s;
+        }
+
+        .gallery img:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+        }
+
+        .cta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            background: var(--guinda);
+            color: #fff;
+            padding: .9rem 1.4rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 14px 26px rgba(139, 0, 54, .35);
+            transition: transform .25s, box-shadow .25s, background .25s;
+        }
+
+        .wa-btn:hover {
+            transform: translateY(-3px);
+            background: var(--guinda-oscuro);
+            box-shadow: 0 18px 34px rgba(139, 0, 54, .45);
+        }
+
+        .wa-btn img {
+            width: 22px;
+            height: 22px
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #6b7280;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.05)
+            }
+        }
+
+        /* --- MOBILE (mejora para teléfono) --- */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.1rem
+            }
+
+            .time-box span {
+                font-size: 2.1rem
+            }
+
+            header {
+                min-height: 85vh
+            }
+
+            .card {
+                padding: 1.25rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="hero">
+            <h1>Mis XV Años</h1>
+            <p>¡Nos encantaría que nos acompañes en este día tan especial!</p>
+
+            <!-- Cronómetro -->
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">0</span>Días</div>
+                <div class="time-box"><span id="hours">0</span>Horas</div>
+                <div class="time-box"><span id="minutes">0</span>Min</div>
+                <div class="time-box"><span id="seconds">0</span>Seg</div>
+            </div>
+
+            <p id="eventDateLabel" style="margin-top:.75rem;font-size:.9rem;opacity:.85"></p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Imagen grande principal -->
+        <section class="big-photo">
+            <img src="https://www.quinceaneraphotostudio.com/images/homepage/quinceanera-at-the-cruz-building-in-a-blue-dress-photo-by-quinceanera-photo-studio.png"
+                alt="Jessica Monserrat Alfonso Posadas" />
+        </section>
+
+        <!-- Detalles -->
+        <section class="card">
+            <h2>Detalles</h2>
+            <p><strong>Fecha:</strong> 28 de febrero del 2026</p>
+            <p><strong>Hora:</strong> La misa sera en la Iglesia de San Judas Tadeo ubicado en el barrio del fresnillo a
+                las 15:00</p>
+            <p><strong>Lugar:</strong> Los esperamos en la Finca de las Flores en Chignautla Pue</p>
+            <p><strong>Código de vestimenta:</strong> Formal</p>
+        </section>
+
+        <!-- Galería -->
+        <section>
+            <h2>Galería</h2>
+            <div class="gallery">
+                <img src="C:\Users\PC-Irving\Downloads\3aac8dfe3fa912db05adadc5912e91bd.png" />
+                <img
+                    src="https://imgs.search.brave.com/OjTynLFvv6qlFOp0VhVCWIQvQxAllZLKfTTeuQP0KGY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLmV0/c3lzdGF0aWMuY29t/LzE3NTc3MTc3L3Iv/aWwvNmFlOTJiLzE2/MjEwNTk2NzEvaWxf/Nzk0eE4uMTYyMTA1/OTY3MV84Y3kxLmpw/Zw" />
+                <img
+                    src="https://imgs.search.brave.com/yqCLegfqjr0IoY-B44C55EpdYwRFHkj3AlTdoxTD4sU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzUxWTZBYVJhSGpM/LmpwZw" />
+            </div>
+        </section>
+
+        <!-- WhatsApp -->
+        <section class="card cta">
+            <h2>Confirmar asistencia</h2>
+            <p>Envíanos un mensaje por WhatsApp.</p>
+
+            <!-- Cambia el número -->
+            <a class="wa-btn" href="https://wa.me/+522311761103" target="_blank" rel="noopener">
+                <img src="https://imgs.search.brave.com/qQFsWwkzXytW45U6eora2Odu3eKWSgAEP7QcVftykqk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuc2Vla2xvZ28u/Y29tL2xvZ28tcG5n/LzQzLzIvd2hhdHNh/cHAtbG9nby1wbmdf/c2Vla2xvZ28tNDMw/NzI4LnBuZw"
+                    alt="">
+                Escribir por WhatsApp
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        Con cariño, la familia.
+    </footer>
+
+    <script>
+        const eventDate = new Date(2026, 1, 8, 0, 0, 0);
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = eventDate - now;
+            const label = document.getElementById('eventDateLabel');
+            label.textContent = 'Cuenta regresiva para: ' + eventDate.toLocaleString('es-MX');
+
+            if (diff <= 0) {
+                document.getElementById('countdown').innerHTML = '<strong>¡Ya empezó la fiesta! 🎉</strong>';
+                return;
+            }
+
+            const seconds = Math.floor(diff / 1000);
+            const days = Math.floor(seconds / 86400);
+            const hours = Math.floor((seconds % 86400) / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+
+            daysEl.textContent = days;
+            hoursEl.textContent = hours;
+            minutesEl.textContent = minutes;
+            secondsEl.textContent = secs;
+        }
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+
+</html>
